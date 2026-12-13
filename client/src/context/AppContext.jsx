@@ -9,7 +9,6 @@ export const AppContext = createContext();
  export const AppContextProvider = (props) => {
 const currency = VITE_CURRENCY
 const [allCourses, setAllCourses] = useState([])
-const [isEducator, setIsEducator] = useState(true)
 const [enrolledCourses, setEnrolledCourses] = useState([])
 const [isEnrolledCoursesLoaded, setIsEnrolledCoursesLoaded] = useState(false)
 const navigate = useNavigate()
@@ -100,7 +99,7 @@ useEffect(() => {
 
 
   const value = {
-    currency,allCourses,navigate,calculateRating,setIsEducator,isEducator, enrolledCourses, isEnrolledCoursesLoaded, fetchUserEnrolledCourses, getCourseDuration, getDurationInSeconds
+    currency,allCourses,navigate,calculateRating, enrolledCourses, isEnrolledCoursesLoaded, fetchUserEnrolledCourses, getCourseDuration, getDurationInSeconds
   };
 
  

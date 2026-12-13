@@ -1,14 +1,13 @@
-import React, { useContext } from "react";
+import React from "react";
 import { assets } from "../../assets/assets.js";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useClerk, UserButton, useUser } from "@clerk/react";
-import { AppContext } from "../../context/AppContext.jsx";
 
 const Navbar = () => {
   const isCourseListPage = location.pathname.includes("/course-list");
   const { openSignIn } = useClerk();
   const { user } = useUser();
-  const { navigate, setIsEducator, isEducator } = useContext(AppContext);
+  const navigate = useNavigate();
 
   return (
     <div
@@ -23,16 +22,7 @@ const Navbar = () => {
       <div className="hidden md:flex text-gray-500 items-center gap-5 ">
         <div className="flex items-center gap-5">
           {user && (
-            <>
-              <button
-                onClick={() => {
-                  navigate("/educator");
-                }}
-              >
-                {isEducator ? "Educator Dashboard" : "Become Educator"}
-              </button>
-              | <Link to="/my-enrollments">My Enrollments</Link>
-            </>
+            <Link to="/my-enrollments">My Enrollments</Link>
           )}
         </div>
         {user ? (
@@ -52,16 +42,7 @@ const Navbar = () => {
       <div className="md:hidden gap-2 sm:gap-5 flex items-center text-gray-500">
         <div className="flex items-center gap-1 sm:gap-2 max-sm:text-xs">
           {user && (
-            <>
-              <button
-                onClick={() => {
-                  navigate("/educator");
-                }}
-              >
-                {isEducator ? "Educator Dashboard" : "Become Educator"}
-              </button>|{" "}
-              <Link to="/my-enrollments">My Enrollments</Link>
-            </>
+            <Link to="/my-enrollments">My Enrollments</Link>
           )}
         </div>
         {user ? (

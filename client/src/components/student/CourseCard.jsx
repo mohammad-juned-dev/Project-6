@@ -13,7 +13,6 @@ const CourseCard = ({ course }) => {
       <img className="overflow-hidden rounded-t-xl" src={course.courseThumbnail} alt="" />
       <div className="flex  flex-col px-3 py-2">
         <h1 className="self-start text-black text-[15px]">{course.courseTitle}</h1>
-        <h1  className="self-start  text-black text-[15px]">{course.educator?.name ?? ""}</h1>
         <div className="flex gap-7">
           <p className="text-black text-[15px]">{calculateRating(course)}</p>
           <div className="flex -ml-5">
