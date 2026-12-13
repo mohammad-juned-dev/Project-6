@@ -12,7 +12,12 @@ const Cousedetails = () => {
   const [activePreview, setActivePreview] = useState(null);
 
   const [locallyEnrolledCourseIds, setLocallyEnrolledCourseIds] = useState([]);
-  const { allCourses, calculateRating, currency } = useContext(AppContext);
+  const {
+    allCourses,
+    calculateRating,
+    currency,
+    fetchUserEnrolledCourses,
+  } = useContext(AppContext);
   const { user, isLoaded } = useUser();
   const { openSignIn } = useClerk();
 
@@ -105,6 +110,7 @@ const Cousedetails = () => {
       `enrolledCourses:${user.id}`,
       JSON.stringify(updatedCourseIds),
     );
+    fetchUserEnrolledCourses();
   };
 
   const getVideoEmbedUrl = (url = "") => {

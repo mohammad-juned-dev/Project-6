@@ -12,28 +12,32 @@ import Mycourses from "./pages/educator/Mycourses.jsx";
 import StudentsEnrollment from "./pages/educator/StudentsEnrollment.jsx";
 import Addcourses from "./pages/educator/Addcourses.jsx";
 import Navbar from "./components/student/Navbar.jsx";
+import Footer from "./components/student/Footer.jsx";
 const App = () => {
   const isEducator = useMatch("/educator/*");
 
   return (
-    <div className="text-default h-dvh min-h-screen flex-col flex bg-white">
+    <div className="text-default min-h-screen flex flex-col bg-white">
       {!isEducator && <Navbar />}
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/course-list" element={<Courselist />} />
-        <Route path="/course-list/:input" element={<Courselist />} />
-        <Route path="/course/:id" element={<Cousedetails />} />
-        <Route path="/my-enrollments" element={<Myenrollments />} />
-        <Route path="/player/:courseId" element={<Player />} />
-        <Route path="/loading/:path" element={<Loading />} />
+      <main className="flex-1">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/course-list" element={<Courselist />} />
+          <Route path="/course-list/:input" element={<Courselist />} />
+          <Route path="/course/:id" element={<Cousedetails />} />
+          <Route path="/my-enrollments" element={<Myenrollments />} />
+          <Route path="/player/:courseId" element={<Player />} />
+          <Route path="/loading/:path" element={<Loading />} />
 
-        <Route path="/educator" element={<Educator />}>
-          <Route path="educator" element={<Dashboard />} />
-          <Route path="add-course" element={<Addcourses />} />
-          <Route path="my-course" element={<Mycourses />} />
-          <Route path="student-enrolled" element={<StudentsEnrollment />} />
-        </Route>
-      </Routes>
+          <Route path="/educator" element={<Educator />}>
+            <Route path="educator" element={<Dashboard />} />
+            <Route path="add-course" element={<Addcourses />} />
+            <Route path="my-course" element={<Mycourses />} />
+            <Route path="student-enrolled" element={<StudentsEnrollment />} />
+          </Route>
+        </Routes>
+      </main>
+      {!isEducator && <Footer />}
     </div>
   );
 };

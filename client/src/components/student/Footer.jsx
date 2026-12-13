@@ -3,7 +3,7 @@ import { assets } from "../../assets/assets";
 
 const Footer = () => {
   return (
-    <footer className="flex flex-col items-start justify-start gap-10 bg-gray-900 md:px-36 text-left w-full mt-10 text-gray-300 py-8 mb-10 ">
+    <footer className="mt-auto flex w-full flex-col items-start justify-start gap-10 bg-gray-900 py-8 text-left text-gray-300 md:px-36">
       <div className="grid w-full grid-cols-1 gap-8 md:grid-cols-3">
         <div>
           <div className="flex flex-col items-start justify-start gap-5">

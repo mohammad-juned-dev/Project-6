@@ -4,7 +4,6 @@ import SearchBar from "../../components/student/SearchBar.jsx";
 import { useParams } from "react-router-dom";
 import CourseCard from "../../components/student/CourseCard.jsx";
 import { assets } from "../../assets/assets";
-import Footer from "../../components/student/Footer";
 
 const Courselist = () => {
   
@@ -56,7 +55,6 @@ if(allCourses && allCourses.length>0){
           ))}
         </div>
       </div>
-      <Footer/>
     </>
   );
 };
